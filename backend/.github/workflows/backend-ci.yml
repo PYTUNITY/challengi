@@ -1,0 +1,46 @@
+name: Backend CI
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:13
+        env:
+          POSTGRES_DB: challengi
+          POSTGRES_USER: challengi
+          POSTGRES_PASSWORD: challengi
+        ports:
+          - 5432:5432
+
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.9
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install flake8 pytest black django
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+    - name: Check code formatting with Black
+      run: |
+        black --check .
+
+
+    - name: Run migrations
+      run: |
+        python manage.py makemigrations --check --dry-run
+
+    - name: Run tests
+      run: |
+        python manage.py test
+
+    env:
+      DATABASE_URL: postgresql://challengi:challengi@localhost:5432/challengi
