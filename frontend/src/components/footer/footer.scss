@@ -1,0 +1,18 @@
+.footer {
+  margin-top: auto;
+  // justify-self: stretch;
+
+  .navigation {
+    @apply flex justify-center flex-wrap gap-4 w-full pl-4 pr-4 opacity-60;
+
+    a {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  @media screen and (max-width: 435px) {
+    padding-bottom: 1rem;
+  }
+}

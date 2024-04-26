@@ -6,12 +6,11 @@ from drf_yasg import openapi
 
 schema_view = get_schema_view(
     openapi.Info(
-        title="API Documentation",
+        title="Challengi API Documentation",
         default_version="v1",
-        description="API documentation for our project",
+        description="API documentation for our Challengi project",
         terms_of_service="https://www.google.com/policies/terms/",
-        contact=openapi.Contact(email="contact@yourproject.local"),
-        license=openapi.License(name="BSD License"),
+        contact=openapi.Contact(email="khairibrahmi00@gmail.Com"),
     ),
     public=True,
     permission_classes=(permissions.AllowAny,),

@@ -1,0 +1,27 @@
+@import './_fonts.scss';
+@import './_variables.scss';
+
+@layer base {
+  * {
+    @apply border-border;
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+
+    font-family: 'Nunito';
+    overflow: hidden auto;
+    scrollbar-gutter: stable;
+  }
+
+  #root {
+    width: 100vw;
+    background-image: var(--background-image);
+    background-size: 1340px 1060px;
+    background-position: center top;
+  }
+}

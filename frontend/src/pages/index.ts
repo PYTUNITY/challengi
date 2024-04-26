@@ -1,0 +1,6 @@
+export { default as Home } from './Home'
+export { default as Setup } from './Setup'
+export { default as Game } from './Game'
+export { default as Result } from './Result'
+export { default as Terms } from './Terms'
+export { default as Privacy } from './Privacy'

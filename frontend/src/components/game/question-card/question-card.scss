@@ -1,0 +1,55 @@
+.card {
+  &-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+
+    @media screen and (max-width: 435px) {
+      padding: 0;
+    }
+  }
+
+  &-option {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: var(--radius);
+    font-weight: bold;
+    cursor: pointer;
+
+    &:hover:enabled {
+      border-color: #aaa;
+    }
+
+    &.correct {
+      color: #4ade80;
+      background: #f0fdf4;
+      border: 1px solid #4ade80;
+
+      &::before {
+        content: url('../../../assets/images/options/correct.svg');
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+      }
+    }
+
+    &.wrong {
+      color: #f87171;
+      background: #fef2f2;
+      border: 1px solid #f87171;
+
+      &::before {
+        content: url('../../../assets/images/options/wrong.svg');
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+      }
+    }
+  }
+}
