@@ -34,6 +34,21 @@ services:
       - redis
     links:
       - redis
+  challengi-frontend:
+    stdin_open: true
+    build: ./frontend
+    user: 1000:1000
+    volumes:
+      - ./frontend:/app/frontend
+      - frontend_modules:/app/frontend/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - challengi-backend
+    command: npm run dev
 
 volumes:
   dbdata:
+  frontend_modules:

@@ -6,6 +6,9 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
   return {
+    server: {
+      port: 3000, 
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src')

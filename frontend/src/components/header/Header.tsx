@@ -12,7 +12,7 @@ function Header() {
     <div className="header">
       <div>
         <Link to="/">
-          <img src={Logo} alt="logo" className="h-12" />
+          <img src={Logo} alt="logo"  />
         </Link>
       </div>
 

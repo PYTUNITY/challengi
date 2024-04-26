@@ -3,6 +3,7 @@ from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth import authenticate
 from django.utils import timezone
+
 User = get_user_model()
 
 
@@ -36,7 +37,7 @@ class TokenObtainPairSerializer(serializers.Serializer):
             raise serializers.ValidationError("Invalid credentials")
         refresh = RefreshToken.for_user(user)
         user.last_login = timezone.now()
-        user.save(update_fields=['last_login'])
+        user.save(update_fields=["last_login"])
         return {
             "refresh": str(refresh),
             "access": str(refresh.access_token),
