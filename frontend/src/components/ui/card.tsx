@@ -1,4 +1,5 @@
 import * as React from 'react'
+// Assuming that the module 'utils' exists in the 'lib' directory and it exports a function 'cn'
 import { cn } from '@/lib/utils'
 
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
