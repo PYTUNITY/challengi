@@ -8,9 +8,9 @@ function RootLayout() {
     <div className="layout">
       <Header />
       <main>
-        <Outlet />
+        {/* <Outlet /> */}
       </main>
-      <Footer />
+      {/* <Footer /> */}
     </div>
   )
 }
