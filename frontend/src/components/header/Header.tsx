@@ -38,17 +38,17 @@ function Header() {
           </div>
           <ul className="list flex justify-between items-center gap-1 text-white text-base font-semibold  ">
             <li>
-              <Link className="p-5 hover:text-black transition-colors	duration-500">
+              <Link to="#" className="p-5 hover:text-black transition-colors	duration-500">
                 Home
               </Link>
             </li>
             <li>
-              <Link className="p-5 hover:text-black transition-colors	duration-500">
+              <Link to="#"  className="p-5 hover:text-black transition-colors	duration-500">
                 about
               </Link>
             </li>
             <li>
-              <Link className="p-5 hover:text-black transition-colors	duration-500">
+              <Link to="#"  className="p-5 hover:text-black transition-colors	duration-500">
                 contact
               </Link>
             </li>
@@ -56,7 +56,7 @@ function Header() {
           <div className="flex flex-row items-center gap-4 p-1">
             <div className="flex justify-between items-center gap-4">
               <svg className="h-6 w-6 text-slate-100" style={{cursor:'pointer'}}  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <circle cx="11" cy="11" r="8" />  <line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
-              <svg class="h-6 w-6 text-slate-100" style={{cursor:'pointer'}}   width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">  <path stroke="none" d="M0 0h24v24H0z"/>  <path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />  <path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>
+              <svg className="h-6 w-6 text-slate-100" style={{cursor:'pointer'}}   width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">  <path stroke="none" d="M0 0h24v24H0z"/>  <path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" />  <path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>
               <div className="user">
                 <span onClick={toggleClass}>oussema</span>
                 <ul className={isActive ? 'active userList' : 'userItem userList'}>
@@ -101,7 +101,10 @@ function Header() {
           </div>
         </div>
       </div>
-      <Menu setIsMenuActive={setIsMenuActive} isMenuActive={isMenuActive} />
+      {isMenuActive && <div className='overlay'>
+        <Menu setIsMenuActive={setIsMenuActive} isMenuActive={isMenuActive} />
+      </div>}
+      
     </div>
   )
 }
