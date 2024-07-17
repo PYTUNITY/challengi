@@ -42,6 +42,9 @@ INSTALLED_APPS = [
     "drf_yasg",
     "accounts",
     "challengiapp",
+    "quiz",
+    "question",
+    "result",
 ]
 
 MIDDLEWARE = [
