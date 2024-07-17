@@ -1,17 +1,18 @@
 from django.db import models
 
 TOPICS = (
-    ('Culture', 'Culture'),
-    ('Mathematics', 'Mathematics'),
-    ('Logic', 'Logic'),
-    ('Sports', 'Sports'),
+    ("Culture", "Culture"),
+    ("Mathematics", "Mathematics"),
+    ("Logic", "Logic"),
+    ("Sports", "Sports"),
 )
 
 DIFFICULTY = (
-    ('Easy', 'Easy'),
-    ('Medium', 'Medium'),
-    ('Hard', 'Hard'),
+    ("Easy", "Easy"),
+    ("Medium", "Medium"),
+    ("Hard", "Hard"),
 )
+
 
 class Quiz(models.Model):
     id = models.AutoField(primary_key=True)
@@ -19,7 +20,9 @@ class Quiz(models.Model):
     topic = models.CharField(max_length=120, choices=TOPICS)
     number_of_questions = models.IntegerField()
     time = models.IntegerField(help_text="duration of the quiz in minutes")
-    required_score_to_pass = models.IntegerField(help_text="required score to pass the quiz in %")
+    required_score_to_pass = models.IntegerField(
+        help_text="required score to pass the quiz in %"
+    )
     difficulty = models.CharField(max_length=120, choices=DIFFICULTY)
     created = models.DateTimeField(auto_now_add=True)
 

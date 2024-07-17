@@ -1,6 +1,6 @@
 from django.db import models
-from quiz.models import Quiz  
-from accounts.models import CustomUser  
+from quiz.models import Quiz
+from accounts.models import CustomUser
 
 # Create your models here.
 class Result(models.Model):

@@ -9,27 +9,48 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('quiz', '0001_initial'),
+        ("quiz", "0001_initial"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Question',
+            name="Question",
             fields=[
-                ('id', models.AutoField(primary_key=True, serialize=False)),
-                ('question', models.CharField(max_length=150)),
-                ('type', models.CharField(choices=[('Multiple Choice', 'Multiple Choice'), ('Single Choice', 'Single Choice'), ('True/False', 'True/False')], max_length=120)),
-                ('created', models.DateTimeField(auto_now_add=True)),
-                ('quiz', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='quiz.quiz')),
+                ("id", models.AutoField(primary_key=True, serialize=False)),
+                ("question", models.CharField(max_length=150)),
+                (
+                    "type",
+                    models.CharField(
+                        choices=[
+                            ("Multiple Choice", "Multiple Choice"),
+                            ("Single Choice", "Single Choice"),
+                            ("True/False", "True/False"),
+                        ],
+                        max_length=120,
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True)),
+                (
+                    "quiz",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE, to="quiz.quiz"
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='Answer',
+            name="Answer",
             fields=[
-                ('id', models.AutoField(primary_key=True, serialize=False)),
-                ('answer', models.CharField(max_length=120)),
-                ('is_correct', models.BooleanField(default=False)),
-                ('question', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='question.question')),
+                ("id", models.AutoField(primary_key=True, serialize=False)),
+                ("answer", models.CharField(max_length=120)),
+                ("is_correct", models.BooleanField(default=False)),
+                (
+                    "question",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="question.question",
+                    ),
+                ),
             ],
         ),
     ]

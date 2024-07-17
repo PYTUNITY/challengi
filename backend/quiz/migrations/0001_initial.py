@@ -7,21 +7,49 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Quiz',
+            name="Quiz",
             fields=[
-                ('id', models.AutoField(primary_key=True, serialize=False)),
-                ('name', models.CharField(max_length=120)),
-                ('topic', models.CharField(choices=[('Culture', 'Culture'), ('Mathematics', 'Mathematics'), ('Logic', 'Logic'), ('Sports', 'Sports')], max_length=120)),
-                ('number_of_questions', models.IntegerField()),
-                ('time', models.IntegerField(help_text='duration of the quiz in minutes')),
-                ('required_score_to_pass', models.IntegerField(help_text='required score to pass the quiz in %')),
-                ('difficulty', models.CharField(choices=[('Easy', 'Easy'), ('Medium', 'Medium'), ('Hard', 'Hard')], max_length=120)),
-                ('created', models.DateTimeField(auto_now_add=True)),
+                ("id", models.AutoField(primary_key=True, serialize=False)),
+                ("name", models.CharField(max_length=120)),
+                (
+                    "topic",
+                    models.CharField(
+                        choices=[
+                            ("Culture", "Culture"),
+                            ("Mathematics", "Mathematics"),
+                            ("Logic", "Logic"),
+                            ("Sports", "Sports"),
+                        ],
+                        max_length=120,
+                    ),
+                ),
+                ("number_of_questions", models.IntegerField()),
+                (
+                    "time",
+                    models.IntegerField(help_text="duration of the quiz in minutes"),
+                ),
+                (
+                    "required_score_to_pass",
+                    models.IntegerField(
+                        help_text="required score to pass the quiz in %"
+                    ),
+                ),
+                (
+                    "difficulty",
+                    models.CharField(
+                        choices=[
+                            ("Easy", "Easy"),
+                            ("Medium", "Medium"),
+                            ("Hard", "Hard"),
+                        ],
+                        max_length=120,
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True)),
             ],
         ),
     ]
