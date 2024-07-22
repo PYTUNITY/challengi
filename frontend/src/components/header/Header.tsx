@@ -60,6 +60,11 @@ function Header() {
               <div className="user">
                 <span onClick={toggleClass}>oussema</span>
                 <ul className={isActive ? 'active userList' : 'userItem userList'}>
+                <li>
+                    <Link to="#">
+                     profile
+                    </Link>
+                  </li>
                   <li>
                     <Link to="#">
                       cash
@@ -67,28 +72,16 @@ function Header() {
                   </li>
                   <li>
                     <Link to="#">
-                      item 1
+                      gift
                     </Link></li>
                   <li>
                     <Link to="#">
-                      item 1
+                      log out
                     </Link>
                   </li>
-                  <li>
-                    <Link to="#">
-                      item 1
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="#">
-                      item 1
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to="#">
-                      item 1
-                    </Link>
-                  </li>
+                 
+                 
+                  
                 </ul>
               </div>
             </div>
