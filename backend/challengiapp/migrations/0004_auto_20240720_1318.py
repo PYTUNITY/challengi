@@ -6,22 +6,22 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('challengiapp', '0003_alter_historypoints_user'),
+        ("challengiapp", "0003_alter_historypoints_user"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='multichoicequestion',
-            name='answers_options',
+            model_name="multichoicequestion",
+            name="answers_options",
         ),
         migrations.AddField(
-            model_name='multichoicequestion',
-            name='answer',
-            field=models.CharField(default='Unknown', max_length=120),
+            model_name="multichoicequestion",
+            name="answer",
+            field=models.CharField(default="Unknown", max_length=120),
         ),
         migrations.AddField(
-            model_name='multichoicequestion',
-            name='is_correct',
+            model_name="multichoicequestion",
+            name="is_correct",
             field=models.BooleanField(default=False),
         ),
     ]

@@ -6,24 +6,32 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('challengiapp', '0006_rename_option_multichoicequestion_answer_options'),
+        ("challengiapp", "0006_rename_option_multichoicequestion_answer_options"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='AnswerOption',
+            name="AnswerOption",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('text', models.CharField(max_length=120)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("text", models.CharField(max_length=120)),
             ],
         ),
         migrations.RemoveField(
-            model_name='multichoicequestion',
-            name='answer_options',
+            model_name="multichoicequestion",
+            name="answer_options",
         ),
         migrations.AddField(
-            model_name='multichoicequestion',
-            name='answer_options',
-            field=models.ManyToManyField(to='challengiapp.AnswerOption'),
+            model_name="multichoicequestion",
+            name="answer_options",
+            field=models.ManyToManyField(to="challengiapp.AnswerOption"),
         ),
     ]

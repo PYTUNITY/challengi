@@ -8,18 +8,23 @@ import django.utils.timezone
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('challengiapp', '0010_auto_20240721_1134'),
+        ("challengiapp", "0010_auto_20240721_1134"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='answer',
-            name='created_at',
-            field=models.DateTimeField(default=django.utils.timezone.now, editable=False),
+            model_name="answer",
+            name="created_at",
+            field=models.DateTimeField(
+                default=django.utils.timezone.now, editable=False
+            ),
         ),
         migrations.AlterField(
-            model_name='answer',
-            name='answer',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='challengiapp.multiplechoice'),
+            model_name="answer",
+            name="answer",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                to="challengiapp.multiplechoice",
+            ),
         ),
     ]

@@ -6,13 +6,13 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('challengiapp', '0012_remove_answer_is_correct'),
+        ("challengiapp", "0012_remove_answer_is_correct"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='answer',
-            name='is_correct',
+            model_name="answer",
+            name="is_correct",
             field=models.BooleanField(default=False),
         ),
     ]

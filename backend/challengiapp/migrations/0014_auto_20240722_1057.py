@@ -7,22 +7,24 @@ import django.utils.timezone
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('challengiapp', '0013_answer_is_correct'),
+        ("challengiapp", "0013_answer_is_correct"),
     ]
 
     operations = [
         migrations.RenameField(
-            model_name='answer',
-            old_name='created_at',
-            new_name='date',
+            model_name="answer",
+            old_name="created_at",
+            new_name="date",
         ),
         migrations.RemoveField(
-            model_name='historypoints',
-            name='date',
+            model_name="historypoints",
+            name="date",
         ),
         migrations.AddField(
-            model_name='question',
-            name='created_at',
-            field=models.DateTimeField(default=django.utils.timezone.now, editable=False),
+            model_name="question",
+            name="created_at",
+            field=models.DateTimeField(
+                default=django.utils.timezone.now, editable=False
+            ),
         ),
     ]

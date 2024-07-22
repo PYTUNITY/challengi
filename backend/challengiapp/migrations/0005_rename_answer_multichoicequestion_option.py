@@ -6,13 +6,13 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('challengiapp', '0004_auto_20240720_1318'),
+        ("challengiapp", "0004_auto_20240720_1318"),
     ]
 
     operations = [
         migrations.RenameField(
-            model_name='multichoicequestion',
-            old_name='answer',
-            new_name='option',
+            model_name="multichoicequestion",
+            old_name="answer",
+            new_name="option",
         ),
     ]

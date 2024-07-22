@@ -9,6 +9,7 @@ class Category(models.Model):
     def __str__(self):
         return self.name
 
+
 # Define the Question model
 class Question(models.Model):
     question = models.CharField(max_length=150)
@@ -18,26 +19,29 @@ class Question(models.Model):
 
     def __str__(self):
         return f"{self.question} (Difficulty: {self.difficulty_point})"
-    
+
     def get_answers(self):
         return self.multiplechoice_set.all()
+
 
 # Define the MultipleChoice model
 class MultipleChoice(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    answer_option = models.CharField(max_length=120, default='Unknown')
+    answer_option = models.CharField(max_length=120, default="Unknown")
     is_correct = models.BooleanField(default=False)
 
     def __str__(self):
         return f"MultipleChoice Answer: {self.answer_option} for Question ID: {self.question.id}"
 
+
 # Define the Puzzle model
 class Puzzle(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE)
-    puzzle = models.JSONField() 
+    puzzle = models.JSONField()
 
     def __str__(self):
         return f"Puzzle for Question ID: {self.question.id}"
+
 
 # Define the Answer model
 class Answer(models.Model):
@@ -50,9 +54,12 @@ class Answer(models.Model):
     def __str__(self):
         return f"Answer by {self.user.username} for Question ID: {self.question.id}"
 
+
 # Define the HistoryPoints model
 class HistoryPoints(models.Model):
-    user = models.ForeignKey(CustomUser, related_name='history_points', on_delete=models.CASCADE)
+    user = models.ForeignKey(
+        CustomUser, related_name="history_points", on_delete=models.CASCADE
+    )
     points = models.IntegerField(default=0)
     last_week_points = models.IntegerField(default=0)
     two_weeks_ago_points = models.IntegerField(default=0)

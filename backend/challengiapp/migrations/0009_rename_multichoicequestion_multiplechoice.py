@@ -6,12 +6,12 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('challengiapp', '0008_auto_20240721_1116'),
+        ("challengiapp", "0008_auto_20240721_1116"),
     ]
 
     operations = [
         migrations.RenameModel(
-            old_name='MultichoiceQuestion',
-            new_name='MultipleChoice',
+            old_name="MultichoiceQuestion",
+            new_name="MultipleChoice",
         ),
     ]

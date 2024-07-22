@@ -9,13 +9,17 @@ class Migration(migrations.Migration):
 
     dependencies = [
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
-        ('challengiapp', '0002_auto_20240720_1138'),
+        ("challengiapp", "0002_auto_20240720_1138"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='historypoints',
-            name='user',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='history_points', to=settings.AUTH_USER_MODEL),
+            model_name="historypoints",
+            name="user",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="history_points",
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
     ]

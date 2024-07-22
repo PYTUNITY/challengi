@@ -6,38 +6,38 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('challengiapp', '0009_rename_multichoicequestion_multiplechoice'),
+        ("challengiapp", "0009_rename_multichoicequestion_multiplechoice"),
     ]
 
     operations = [
         migrations.RenameField(
-            model_name='multiplechoice',
-            old_name='answer_options',
-            new_name='answer_option',
+            model_name="multiplechoice",
+            old_name="answer_options",
+            new_name="answer_option",
         ),
         migrations.AlterField(
-            model_name='category',
-            name='name',
+            model_name="category",
+            name="name",
             field=models.CharField(max_length=150),
         ),
         migrations.AlterField(
-            model_name='historypoints',
-            name='last_week_points',
+            model_name="historypoints",
+            name="last_week_points",
             field=models.IntegerField(default=0),
         ),
         migrations.AlterField(
-            model_name='historypoints',
-            name='points',
+            model_name="historypoints",
+            name="points",
             field=models.IntegerField(default=0),
         ),
         migrations.AlterField(
-            model_name='historypoints',
-            name='three_weeks_ago_points',
+            model_name="historypoints",
+            name="three_weeks_ago_points",
             field=models.IntegerField(default=0),
         ),
         migrations.AlterField(
-            model_name='historypoints',
-            name='two_weeks_ago_points',
+            model_name="historypoints",
+            name="two_weeks_ago_points",
             field=models.IntegerField(default=0),
         ),
     ]
