@@ -31,9 +31,24 @@ class CustomUser(AbstractBaseUser, PermissionsMixin):
     is_staff = models.BooleanField(default=False)
     date_joined = models.DateTimeField(default=timezone.now)
     objects = CustomUserManager()
-
+    
     USERNAME_FIELD = "username"
     REQUIRED_FIELDS = ["phone"]
 
     def __str__(self):
         return self.username
+SUBSCRIPTION_TYPE_CHOICES = (
+    ("Yearly", "Yearly"),
+    ("Monthly", "Monthly"),
+    ("Weekly", "Weekly")
+)
+
+class Subscription(models.Model):
+    user = models.ForeignKey('CustomUser', on_delete=models.CASCADE)
+    subscription_type = models.CharField(max_length=10, choices=SUBSCRIPTION_TYPE_CHOICES)
+    start_date = models.DateField()
+    end_date = models.DateField()
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+
+    def __str__(self):
+        return f"Subscription for {self.user.username} ({self.subscription_type})"
