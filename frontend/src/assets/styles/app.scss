@@ -11,7 +11,7 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    // @apply bg-background text-foreground;
 
     font-family: 'Nunito';
     overflow: hidden auto;
@@ -20,16 +20,16 @@
 
   #root {
     width: 100vw;
-    background-image: var(--background-image);
+    // background-image: var(--background-image);
     background-size: 1340px 1060px;
     background-position: center top;
   }
   .container
   {
-      padding-left:15px;
-      padding-right:15px;
-      margin-left:auto;
-      margin-right:auto;
+    padding-left:15px;
+    padding-right:15px;
+    margin-left:auto;
+    margin-right:auto;
   }
  
 }
