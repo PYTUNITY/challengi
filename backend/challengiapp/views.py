@@ -6,20 +6,22 @@ from django.utils.dateparse import parse_date
 
 # Create your views here.
 class CategoryCreateView(generics.CreateAPIView):
-    queryset = Category.objects.all()  
+    queryset = Category.objects.all()
     serializer_class = CategorySerializer
 
+
 class QuestionListCreateView(generics.CreateAPIView):
-    queryset = Question.objects.all()  
+    queryset = Question.objects.all()
     serializer_class = QuestionSerializer
+
 
 class QuestionFilterView(generics.ListAPIView):
     serializer_class = QuestionSerializer
 
     def get_queryset(self):
         queryset = Question.objects.all()
-        created_at_date = self.request.query_params.get('created_at', None)
-        category_name = self.request.query_params.get('category', None)
+        created_at_date = self.request.query_params.get("created_at", None)
+        category_name = self.request.query_params.get("category", None)
 
         if category_name:
             try:
