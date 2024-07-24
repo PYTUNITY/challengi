@@ -5,7 +5,7 @@ import '@/assets/styles/style.scss'
 function Home() {
   
   return (
-    <div className="container">
+    <div>
       <Carousel />
       {/* <Categories /> */}
     </div>

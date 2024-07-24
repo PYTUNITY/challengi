@@ -21,7 +21,6 @@ function Header() {
   }
   return (
     <div className="header">
-      <div className="container">
         <div className="headerContent">
           <div className="flex justify-between items-center">
             <div className='logo'>
@@ -93,7 +92,7 @@ function Header() {
             </Button>
           </div>
         </div>
-      </div>
+
       {isMenuActive && <div className='overlay'>
         <Menu setIsMenuActive={setIsMenuActive} isMenuActive={isMenuActive} />
       </div>}

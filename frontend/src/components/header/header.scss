@@ -8,6 +8,7 @@
     right:0;
     bottom:0;
     background-color: rgba(0,0,0,0.6);
+    z-index:99;
   }
   .headerContent {
   display: flex;
@@ -122,30 +123,12 @@
     height:100vh;
     background-color:black;
   }
-  @media(max-width: 768px) {
-    #menuIcon{
-      display: block;
-    }
-    .list{
-      display:none;
-      
-    }
-    .point{
-      display:none;
-    }
-    .user{
-      display:none;
-    }
-    .menuIcon{
-      display:block;
-    }
-    
-  }
+  
   /****************** Small ******************/
   @media(min-width:768px)
   {
     
-  }
+}
   /****************** Medium ******************/
   @media(min-width:992px)
   {
@@ -155,9 +138,7 @@
   /****************** Large ******************/
   @media(min-width:1200px)
   {
-      .container{
-          width:1170px;
-      }
+   
   }
 }
 }
