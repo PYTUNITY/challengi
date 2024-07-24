@@ -121,7 +121,7 @@
     height:100vh;
     background-color:black;
   }
-  @media(max-width: 768px) {
+  @media(max-width: 992px) {
     #menuIcon{
       display: block;
     }
@@ -154,9 +154,7 @@
   /****************** Large ******************/
   @media(min-width:1200px)
   {
-      .container{
-          width:1170px;
-      }
+   
   }
 }
 }
