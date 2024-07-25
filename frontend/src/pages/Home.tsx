@@ -4,7 +4,7 @@ function Home() {
   return (
     <div>
       <GameCataloge />
-      {/* <Categories /> */}
+      <Categories />
     </div>
   )
 }

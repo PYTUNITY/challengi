@@ -14,13 +14,14 @@ function Categories() {
   }, [loadCategories])
 
   if (categories.length === 0) {
-    return <Skeleton />
+    return <Skeleton /> 
   }
 
   return (
-    <div>
-      <h2 className="text-2xl font-bold mb-4">Categories</h2>
-      <div className="categories">
+    <div className=" category mt-8 ">
+      
+      <h2 className="text-2xl font-bold mb-4 ">Categories</h2>
+      <div className="categories ">
         {categories.map(({ id, name, link, image, count }) => (
           <Card key={id} className="categories-card">
             <Link to={`/category/${link}`}>
