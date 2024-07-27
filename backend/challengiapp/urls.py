@@ -1,7 +1,6 @@
 from django.urls import path
-from .views import CategoryCreateView, QuestionListCreateView, QuestionFilterView,QuestionDetailView
+from .views import QuestionFilterView
 
 urlpatterns = [
-    path('question/<int:id>/', QuestionDetailView.as_view(), name='question_detail'),
-
+    path("question/filter/", QuestionFilterView.as_view(), name="filter-question"),
 ]
