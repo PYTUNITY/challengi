@@ -2,7 +2,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import RootLayout from '@/components/layouts/RootLayout'
 import Errors from '@/components/shared/errors/ErrorPage'
 import { Home, Setup, Game, Result, Terms, Privacy } from '@/pages'
-
+import {ProtectedRoute} from '../utils/ProtectedRoute'
 const router = createBrowserRouter(
   [
     {

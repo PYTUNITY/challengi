@@ -1,12 +1,11 @@
 
-export const setLocalStorage = (userData) => {
-    return localStorage.setItem('user', userData);
-  }
-  export const getLocalStorage = () => {
-      return localStorage.getItem('user')
-  }
-  export const removeLocalStorage = () => {
-      return localStorage.removeItem('user');
-  
-  }
+export const setLocalStorage = (key,value) => {
+    return localStorage.setItem(key, value);
+}
+export const getLocalStorage = (key) => {
+    return localStorage.getItem(key)
+}
+export const removeLocalStorage = (key) => {
+    return localStorage.removeItem(key);
+}
   
