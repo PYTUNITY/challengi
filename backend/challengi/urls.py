@@ -21,7 +21,8 @@ schema_view = get_schema_view(
 # Define the URL patterns for the project
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("api/accounts/", include("accounts.urls")), 
+    path("api/accounts/", include("accounts.urls")),  # Fixed the typo in the path
+    path("api/challengiapp/", include("challengiapp.urls")),
     re_path(
         r"^swagger(?P<format>\.json|\.yaml)$",
         schema_view.without_ui(cache_timeout=0),

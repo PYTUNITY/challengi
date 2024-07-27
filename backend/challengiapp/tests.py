@@ -1,40 +1,40 @@
 from django.test import TestCase
-from .models import Question,Category, MultipleChoice, Puzzle, Answer, HistoryPoints
+from .models import Question, Category, MultipleChoice, Puzzle, Answer, HistoryPoints
 from accounts.models import CustomUser
 
 # Create your tests here.
-#Models
+# Models
 class CategoryModelTestCase(TestCase):
     def setUp(self):
         self.category = Category.objects.create(name="Test Category")
 
     def test_category_model(self):
-        obj=Category.objects.get(name="Test Category")
-        self.assertEqual(obj.name,"Test Category")
+        obj = Category.objects.get(name="Test Category")
+        self.assertEqual(obj.name, "Test Category")
+
 
 class QuestionModelTestCase(TestCase):
     def setUp(self):
-        self.category=Category.objects.create(name="Test Category")
-        self.question=Question.objects.create(question="Test Question",difficulty_point=1,category=self.category)
-    
+        self.category = Category.objects.create(name="Test Category")
+        self.question = Question.objects.create(
+            question="Test Question", difficulty_point=1, category=self.category
+        )
+
     def test_question_model(self):
-        obj=Question.objects.get(question="Test Question")
-        self.assertEqual(obj.question,"Test Question")
-        self.assertEqual(obj.difficulty_point,1)
-        self.assertEqual(obj.category.name,"Test Category")
+        obj = Question.objects.get(question="Test Question")
+        self.assertEqual(obj.question, "Test Question")
+        self.assertEqual(obj.difficulty_point, 1)
+        self.assertEqual(obj.category.name, "Test Category")
+
 
 class MultipleChoiceModelTestCase(TestCase):
     def setUp(self):
         self.category = Category.objects.create(name="Test Category")
         self.question = Question.objects.create(
-            question="Test Question",
-            difficulty_point=1,
-            category=self.category
+            question="Test Question", difficulty_point=1, category=self.category
         )
         self.multiple_choice = MultipleChoice.objects.create(
-            question=self.question,
-            answer_option="Test Answer",
-            is_correct=True
+            question=self.question, answer_option="Test Answer", is_correct=True
         )
 
     def test_multiple_choice_model(self):
@@ -47,13 +47,10 @@ class PuzzleModelTestCase(TestCase):
     def setUp(self):
         self.category = Category.objects.create(name="Test Category")
         self.question = Question.objects.create(
-            question="Test Question",
-            difficulty_point=2,
-            category=self.category
+            question="Test Question", difficulty_point=2, category=self.category
         )
         self.puzzle = Puzzle.objects.create(
-            question=self.question,
-            puzzle={"Test Puzzle": ["part1", "part2"]}
+            question=self.question, puzzle={"Test Puzzle": ["part1", "part2"]}
         )
 
     def test_puzzle_model(self):
@@ -66,20 +63,16 @@ class AnswerModelTestCase(TestCase):
         self.user = CustomUser.objects.create(username="Test User", password="password")
         self.category = Category.objects.create(name="Test Category")
         self.question = Question.objects.create(
-            question="Test Question",
-            difficulty_point=3,
-            category=self.category
+            question="Test Question", difficulty_point=3, category=self.category
         )
         self.multiple_choice = MultipleChoice.objects.create(
-            question=self.question,
-            answer_option="Test Answer",
-            is_correct=True
+            question=self.question, answer_option="Test Answer", is_correct=True
         )
         self.answer = Answer.objects.create(
             question=self.question,
             user=self.user,
             answer=self.multiple_choice,
-            is_correct=True
+            is_correct=True,
         )
 
     def test_answer_model(self):
@@ -96,7 +89,7 @@ class HistoryPointsModelTestCase(TestCase):
             points=10,
             last_week_points=5,
             two_weeks_ago_points=2,
-            three_weeks_ago_points=1
+            three_weeks_ago_points=1,
         )
 
     def test_history_points_model(self):
@@ -105,3 +98,71 @@ class HistoryPointsModelTestCase(TestCase):
         self.assertEqual(obj.last_week_points, 5)
         self.assertEqual(obj.two_weeks_ago_points, 2)
         self.assertEqual(obj.three_weeks_ago_points, 1)
+
+
+# Serializers
+from .serializers import CategorySerializer, QuestionSerializer
+
+
+class CategorySerializerTest(TestCase):
+    def setUp(self):
+        self.category_data = {"name": "Test Category"}
+        self.category = Category.objects.create(**self.category_data)
+        self.serializer = CategorySerializer(instance=self.category)
+
+    def test_contains_expected_fields(self):
+        data = self.serializer.data
+        self.assertEqual(set(data.keys()), set(["id", "name"]))
+
+    def test_name_field_content(self):
+        data = self.serializer.data
+        self.assertEqual(data["name"], self.category_data["name"])
+
+
+class QuestionSerializerTest(TestCase):
+    def setUp(self):
+        self.category = Category.objects.create(name="Test Category")
+        self.question_data = {
+            "question": "Test Question",
+            "difficulty_point": 5,
+            "category": self.category,
+        }
+        self.question = Question.objects.create(**self.question_data)
+        self.serializer = QuestionSerializer(instance=self.question)
+
+    def test_contains_expected_fields(self):
+        data = self.serializer.data
+        self.assertEqual(
+            set(data.keys()),
+            set(["id", "question", "difficulty_point", "category", "created_at"]),
+        )
+
+    def test_question_field_content(self):
+        data = self.serializer.data
+        self.assertEqual(data["question"], self.question_data["question"])
+
+
+# Views
+from django.urls import reverse
+from rest_framework import status
+from rest_framework.test import APIClient
+
+
+class QuestionDetailViewTest(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.category = Category.objects.create(name="Test Category")
+        self.question = Question.objects.create(
+            question="Test Question", difficulty_point=5, category=self.category
+        )
+        self.url = reverse("question_detail", kwargs={"pk": self.question.pk})
+
+    def test_retrieve_question(self):
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        serializer_data = QuestionSerializer(self.question).data
+        self.assertEqual(response.data, serializer_data)
+
+    def test_question_not_found(self):
+        response = self.client.get(reverse("question_detail", kwargs={"pk": 999}))
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
