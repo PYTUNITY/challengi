@@ -8,11 +8,12 @@
     right: -400px;
     background-color: #032363;
     transition: all 0.5s;
+    z-index:999;
     
    
     .menuTop{
-        padding:10px;
-        background-color:white;
+      padding:10px;
+      background-color:white;
     }
     .userList{
         li{
