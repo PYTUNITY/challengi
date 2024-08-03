@@ -6,9 +6,10 @@
 //   margin: auto;
 //   padding: 1rem;
 
-//   @media screen and (min-width: 577px) {
-//     padding: 0;
-//     width: 100%;
+//   @media(max-width: 577px) {
+//     .container{
+//         width:100%;
+//     }
 
 //   }
 //   @media screen and (min-width: 1200px) {
