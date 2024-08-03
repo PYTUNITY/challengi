@@ -1,0 +1,148 @@
+.auth
+{
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    display: block;
+    top: 0;
+    right:0;
+    background-color: transparent;
+    transition: all 0.5s;
+    z-index:9999;
+    .overlay{
+      position:fixed;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      right:0;
+      bottom:0;
+      background-color: rgb(3, 70, 158);
+    }
+    .authContent{
+      position:relative;
+      box-shadow: 1px 1px 10px 4px rgb(213 118 255 / 32%);
+    }
+    .closeBtn{
+      position: absolute;
+      top: 20px;
+      right: 25px;
+    } 
+    .authTop{
+      background: white;
+      height: 60px;
+      padding: 20px 40px;
+      h2{
+        color:rgba(33, 99, 200, 0.8509803922);
+      }
+    }
+    .authItem{
+      .logo{
+        height: 130px;
+        a{
+          display: block;
+          height: 100%;
+          img{
+            object-fit: contain;
+            height: 100%;
+          }
+        }
+      }
+      .formAuth-title{
+        display: none;
+      }
+      .btn{
+        color: rgb(240 240 240);
+      }
+      .btn:hover {
+        border-color: rgb(240 240 240);
+        border-bottom-width: 1px;
+      }
+      .error{
+        color: rgb(242 69 57);
+        font-weight: 700;
+        margin: 10px 0;
+        font-size: 14px;
+      }
+      .btn-submit
+      {
+        padding: 11px 40px;
+        background: linear-gradient(to right, rgb(82, 71, 255), rgb(28, 0, 112));
+        border: 0px;
+        transition: all 0.3s ease 0s;
+      }
+      
+      .btn-submit:hover {
+        background: linear-gradient(to right, rgb(51, 51, 153), rgb(30, 30, 144));
+        border-bottom-width: 1px;
+      }
+    }
+    @media(min-width: 992px) {
+      
+      .overlay {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.4);
+        
+      }
+      .authContent{
+        background-color: rgb(3, 70, 158);;
+        color: white;
+        width: 80%;
+        margin: 40px auto;
+        height: 90vh;
+        border-radius: 15px;
+        border: 2px solid rgb(191 143 255);
+          
+        .authTop{
+          display:none
+        }
+       
+        .authItem{
+          display: flex;
+          height: 100%;
+          .logo {
+            height: 300px;
+            width: 33%;
+          }
+          .formAuth{
+            width: 60%;
+            height: 100%;
+            justify-content: flex-start;
+            border-left:2px solid rgb(191 143 255);
+            box-shadow: -13px 0px 14px -9px rgba(213, 118, 255, 0.32);
+            .formAuth-title{
+              display: block;
+              h3{
+                color: rgb(206 128 255);
+
+              }
+            }
+            .btn{
+              width:190px;
+            }
+            
+          }
+          .form{
+            input{
+              color:#333;
+              font-weight: 500;
+            }
+          }
+        }
+      }   
+  }
+  @media(min-width: 1200px){
+    .authContent{
+      width:80%;
+      
+    }
+    
+  }
+    
+}

@@ -1,6 +1,6 @@
 .header{
   .overlay{
-    position:absolute;
+    position:fixed;
     width:100%;
     height:100%;
     top:0;
@@ -9,6 +9,15 @@
     bottom:0;
     background-color: rgba(0,0,0,0.6);
   }
+  .btn-header{
+    background:#27358b
+  }
+  .btn-header{
+    display:inline;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
   .headerContent {
   display: flex;
   flex-direction: row;
@@ -34,7 +43,7 @@
 
     img{
       height:100% ;
-      widht:100%;
+      width:100%;
       object-fit: contain;
     }
   }
@@ -137,6 +146,9 @@
     }
     .menuIcon{
       display:block;
+    }
+    .btn-header{
+      display:none;
     }
     
   }
