@@ -4,8 +4,8 @@ import QuestionCard from '@/components/game/question-card/QuestionCard'
 function Game() {
   return (
     <div>
-      <Progressbar />
-      <QuestionCard />
+      {/* <Progressbar /> */}
+      <QuestionCard /> 
     </div>
   )
 }

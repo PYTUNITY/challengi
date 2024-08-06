@@ -5,27 +5,27 @@ import Options from './Options'
 import Pagination from './Pagination'
 import './question-card.scss'
 
-function QuestionCard() {
+function QuestionCard() { 
   const [questions, index] = useQuestionsStore((state) => [state.questions, state.index])
 
   if (questions.length === 0) {
     return <Skeleton />
   }
-
+  // console.log('questions = ' + questions)
   return (
     <Card>
       <CardHeader>
-        <CardDescription>
+        {/* <CardDescription>
           Question {index + 1} of {questions.length}
-        </CardDescription>
+        </CardDescription> */}
         <CardTitle>{questions[index].question}</CardTitle>
       </CardHeader>
       <CardContent>
         <Options />
       </CardContent>
-      <CardFooter>
+      {/* <CardFooter>
         <Pagination />
-      </CardFooter>
+      </CardFooter> */}
     </Card>
   )
 }
