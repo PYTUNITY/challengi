@@ -45,8 +45,11 @@ function Categories() {
   
   return (
     <div className=" category mt-8 ">
-      
-      <h2 className="text-2xl font-bold mb-4 ">Categories</h2>
+      <div className="category_header flex items-center justify-between">
+        <h2 className="text-2xl font-bold mb-4 ">Categories</h2>
+        <Link to="#" className='hover:text-amber-400' >All Categories</Link>
+
+      </div>
       <div className="categories">
         {resize <= 768 ? 
           <div className="category_name">

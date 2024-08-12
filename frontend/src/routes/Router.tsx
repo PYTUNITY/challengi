@@ -17,9 +17,11 @@ const router = createBrowserRouter(
         { path: 'terms', element: <Terms /> },
         { path: 'privacy', element: <Privacy /> },
         // { path: 'register', element: <Register /> },
+        { path: 'game', element: <Game /> },
+
         {  element: <ProtectedRoute role="user" />,
           children:[
-            { path: 'game', element: <Game /> },
+            // { path: 'game', element: <Game /> },
           ]
          }
       ]

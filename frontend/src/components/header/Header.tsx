@@ -35,7 +35,8 @@ function Header() {
     name: 'John Doe',
     age: 30,
     email: 'john.doe@example.com',
-    role:'user'
+    role:'user',
+    points:10
   }))
   const logoutUser = ()=>dispatch(logout())
 

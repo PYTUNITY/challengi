@@ -16,6 +16,9 @@ export const userSlice = createSlice({
         removeLocalStorage('user')
         state.user = null
       },
+      // pointUser:(state,action)=>{
+
+      // }
     
     },
   })

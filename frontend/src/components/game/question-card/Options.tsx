@@ -1,18 +1,28 @@
 import { cn } from '@/lib/utils'
 import { useQuestionsStore } from '@/store'
+import { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import {setOption} from '@/reduxStore/slices/questionSlice'
+import { useNavigate } from 'react-router-dom'
 
 function Options() {
-  const [questions, index] = useQuestionsStore((state) => [state.questions, state.index])
-  const setOption = useQuestionsStore((state) => state.setOption)
+  const question = useSelector((state)=>state.quizQuestion.question)
+  const dispatch =  useDispatch()
+  const navigate = useNavigate()
   const {
     options,
     answer,
     player: { option, status }
-  } = questions[index]
+  } = question
 
+ console.log(`question from option component: ${question}`)
   function checkAnswer(option: string) {
     const isCorrect: boolean = option === answer
-    setOption(option, isCorrect)
+
+    dispatch(setOption({option:option,status:isCorrect}))
+    setTimeout(()=>{
+      navigate('/')
+    },1000)
   }
 
   return (
