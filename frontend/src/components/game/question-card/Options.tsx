@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils'
 import { useQuestionsStore } from '@/store'
 import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import {setOption} from '@/reduxStore/slices/questionSlice'
+import {setOption,setState} from '@/reduxStore/slices/questionSlice'
 import { useNavigate } from 'react-router-dom'
 
 function Options() {
@@ -21,7 +21,7 @@ function Options() {
 
     dispatch(setOption({option:option,status:isCorrect}))
     setTimeout(()=>{
-      navigate('/')
+      navigate('/categories')
     },1000)
   }
 

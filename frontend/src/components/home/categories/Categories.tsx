@@ -47,7 +47,10 @@ function Categories() {
     <div className=" category mt-8 ">
       <div className="category_header flex items-center justify-between">
         <h2 className="text-2xl font-bold mb-4 ">Categories</h2>
-        <Link to="#" className='hover:text-amber-400' >All Categories</Link>
+        {
+          resize >= 768 && <Link to="categories" className='hover:text-amber-400' >All Categories</Link>
+          
+        }
 
       </div>
       <div className="categories">
@@ -70,7 +73,7 @@ function Categories() {
                 }
               }
             )}
-            <Link to="#" className='flex justify-center text-lg font-semibold '>show all categories</Link>  
+            <Link to="categories" className='flex justify-center text-lg font-semibold '>show all categories</Link>  
           </div>:
           <div className='category_quiz flex '>
             <div className="category_item overflow-auto">

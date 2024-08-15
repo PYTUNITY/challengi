@@ -3,6 +3,8 @@ import RootLayout from '@/components/layouts/RootLayout'
 import Errors from '@/components/shared/errors/ErrorPage'
 import { Home, Setup, Game, Result, Terms, Privacy } from '@/pages'
 import {ProtectedRoute} from '../utils/ProtectedRoute'
+import { Categories } from '@/pages/Categories'
+import {Category} from '@/pages/Category'
 // import {Register} from '../components/authUser/Register'
 const router = createBrowserRouter(
   [
@@ -18,6 +20,8 @@ const router = createBrowserRouter(
         { path: 'privacy', element: <Privacy /> },
         // { path: 'register', element: <Register /> },
         { path: 'game', element: <Game /> },
+        { path: 'categories', element: <Categories /> },
+        { path: 'category', element: <Category /> },
 
         {  element: <ProtectedRoute role="user" />,
           children:[

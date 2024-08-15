@@ -11,7 +11,7 @@ export const Questions = ({categoryNbr}) => {
   // const resetQuestions = useQuestionsStore((state) => state.resetQuestions)
   const dispatch = useDispatch();
   const fetchData=async()=>{
-
+    
     dispatch(getAllQuestions({difficulty:'medium',amount:'20',category:`${categoryNbr}`,type:'multiple'}))
     navigate('/game')
   }
