@@ -1,16 +1,18 @@
 import React, { useState } from 'react'
 import './verification.scss'
 import { VerificationForm } from './VerificationForm'
+import { IdentityVerification } from './IdentityVerification'
+import { ProofAdress } from './ProofAdress'
 export const Verification = () => {
   const [activeIndex,setActiveIndex] = useState(-1)
   const items = [
     { id: 1, name: 'level 1',className:'item1', content: <VerificationForm /> },
-    { id: 2, name: 'leve 2',className:'item2',  content: "  level 2 level 2 level 2 level 2 level 2 level 2 level 2 level 2 level 2 level 2 level 2 level 2 level 2 level 2 " },
-    { id: 3, name: 'level 3',className:'item3', content: "  level 3level 3 level 3 level 3 level 3 level 3 level 3 level 3 level 3 level 3 level 3 level 3 level 3 level 3 " },
+    { id: 2, name: 'leve 2',className:'item2',  content: <IdentityVerification /> },
+    { id: 3, name: 'level 3',className:'item3', content: <ProofAdress /> },
   ];
   
   return (
-    <div className='verification pl-4'>
+    <div className='verification pl-4' style={{width:'100%'}}>
       
         {items&&
           items.map((item,index)=>{
