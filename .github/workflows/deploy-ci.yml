@@ -1,0 +1,19 @@
+name: CI Deploy pipeline
+on:
+  workflow_run:
+    workflows: ["CI Check Code pipeline"]
+    types:
+      - completed
+
+jobs:
+  deploy-on-digital-ocean-droplet:
+
+    runs-on: self-hosted
+    steps:
+    - uses: actions/checkout@v3
+    - name: Deploy on DigitalOcean
+      run: |
+          sudo docker-compose down
+          sudo docker-compose up   -d --build
+
+    
