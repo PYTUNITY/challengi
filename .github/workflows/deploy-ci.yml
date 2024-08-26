@@ -1,4 +1,4 @@
-name: CI Deploy pipeline
+name: Deploy CI
 on:
   workflow_run:
     workflows: ["CI Check Code pipeline"]
