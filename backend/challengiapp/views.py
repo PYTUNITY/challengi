@@ -1,11 +1,19 @@
 from django.shortcuts import render
+from rest_framework.generics import RetrieveAPIView
+from .models import Question
+from .serializers import QuestionSerializer
+
+
+
 from rest_framework import generics
 from rest_framework.exceptions import NotFound
 from .models import Category, Question
 from .serializers import CategorySerializer, QuestionSerializer
 from django.utils.dateparse import parse_date
 
-# Create your views here.
+class QuestionDetailView(RetrieveAPIView):
+    queryset = Question.objects.all()
+    serializer_class = QuestionSerializer
 
 
 class QuestionFilterView(generics.ListAPIView):
