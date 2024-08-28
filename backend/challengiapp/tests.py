@@ -1,10 +1,8 @@
 from django.test import TestCase
-
-from django.test import TestCase
 from .models import Question, Category, MultipleChoice, Puzzle, Answer, HistoryPoints
 from accounts.models import CustomUser
 
-# Create your tests here.
+
 # Models
 class CategoryModelTestCase(TestCase):
     def setUp(self):
@@ -109,7 +107,6 @@ from .serializers import (
     MultipleChoiceSerializer,
     AnswerSerializer,
 )
-
 
 
 class CategorySerializerTest(TestCase):
@@ -217,7 +214,8 @@ from django.utils import timezone
 from django.urls import reverse
 
 
-class AnswerFilterViewTests(TestCase):
+
+class AnswerDetailViewTests(TestCase):
     def setUp(self):
         self.client = APIClient()
         self.user = CustomUser.objects.create_user(
@@ -225,7 +223,7 @@ class AnswerFilterViewTests(TestCase):
         )
         self.client.force_authenticate(user=self.user)
 
-        # Create Category
+
         self.category = Category.objects.create(name="Test Category")
 
         # Create Question with Category
@@ -248,6 +246,18 @@ class AnswerFilterViewTests(TestCase):
             date=self.answer_date,
         )
 
+
+        self.url = reverse("answer-detail", kwargs={"pk": self.answer.pk})
+
+    def test_retrieve_answer(self):
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        serializer_data = AnswerSerializer(self.answer).data
+        self.assertEqual(response.data, serializer_data)
+
+    def test_answer_not_found(self):
+        response = self.client.get(reverse("answer-detail", kwargs={"pk": 999}))
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
         self.url = reverse("filter-answer")
 
     def test_filter_by_date(self):

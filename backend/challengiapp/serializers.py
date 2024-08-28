@@ -1,8 +1,7 @@
 from rest_framework import serializers
-
 from .models import Question, Category, MultipleChoice, Answer
 from accounts.models import CustomUser
-from .models import Question, Category
+
 
 
 class CategorySerializer(serializers.ModelSerializer):
@@ -47,4 +46,3 @@ class AnswerSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         return Answer.objects.create(**validated_data)
-
