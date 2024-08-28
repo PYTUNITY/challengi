@@ -1,0 +1,20 @@
+name: Deploy CI
+
+on:
+  workflow_run:
+    workflows: ["Backend CI"]
+    types:
+      - completed
+
+jobs:
+  deploy-on-digital-ocean-droplet:
+    runs-on: self-hosted
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Deploy on DigitalOcean
+      run: |
+         docker-compose down
+         docker-compose up -d --build
+

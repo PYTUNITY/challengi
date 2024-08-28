@@ -3,6 +3,7 @@ from .models import Question, Category, MultipleChoice, Answer
 from accounts.models import CustomUser
 
 
+
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category

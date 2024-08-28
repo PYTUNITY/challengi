@@ -1,12 +1,8 @@
 from django.test import TestCase
-
-# Create your tests here.
-from django.test import TestCase
-from django.test import TestCase
 from .models import Question, Category, MultipleChoice, Puzzle, Answer, HistoryPoints
 from accounts.models import CustomUser
 
-# Create your tests here.
+
 # Models
 class CategoryModelTestCase(TestCase):
     def setUp(self):
@@ -104,7 +100,7 @@ class HistoryPointsModelTestCase(TestCase):
         self.assertEqual(obj.three_weeks_ago_points, 1)
 
 
-# Serializers
+
 from .serializers import (
     CategorySerializer,
     QuestionSerializer,
@@ -218,13 +214,16 @@ from django.utils import timezone
 from django.urls import reverse
 
 
+
 class AnswerDetailViewTests(TestCase):
     def setUp(self):
         self.client = APIClient()
         self.user = CustomUser.objects.create_user(
             username="testuser", phone="1234567890", password="password"
         )
-        # Create Category
+        self.client.force_authenticate(user=self.user)
+
+
         self.category = Category.objects.create(name="Test Category")
 
         # Create Question with Category
@@ -247,6 +246,7 @@ class AnswerDetailViewTests(TestCase):
             date=self.answer_date,
         )
 
+
         self.url = reverse("answer-detail", kwargs={"pk": self.answer.pk})
 
     def test_retrieve_answer(self):
@@ -258,3 +258,102 @@ class AnswerDetailViewTests(TestCase):
     def test_answer_not_found(self):
         response = self.client.get(reverse("answer-detail", kwargs={"pk": 999}))
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        self.url = reverse("filter-answer")
+
+    def test_filter_by_date(self):
+        response = self.client.get(
+            self.url, {"date": self.answer_date.date().isoformat()}
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data[0]["answer"], self.choice.id)
+
+    def test_filter_by_invalid_date(self):
+        response = self.client.get(self.url, {"date": "invalid-date"})
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_filter_by_question_id(self):
+        response = self.client.get(self.url, {"question": self.question.id})
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data[0]["answer"], self.choice.id)
+
+    def test_filter_by_non_existing_question_id(self):
+        response = self.client.get(self.url, {"question": 9999})  # Non-existing ID
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_filter_by_date_and_question_id(self):
+        response = self.client.get(
+            self.url,
+            {"date": self.answer_date.date().isoformat(), "question": self.question.id},
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data[0]["answer"], self.choice.id)
+
+    def test_no_authentication(self):
+        self.client.force_authenticate(user=None)
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+from django.urls import reverse
+from rest_framework import status
+from rest_framework.test import APIClient
+
+
+
+from django.utils import timezone
+from django.utils.dateparse import parse_date
+
+#class QuestionDetailViewTest(TestCase):
+class QuestionFilterViewTest(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.category = Category.objects.create(name="Test Category")
+        self.question = Question.objects.create(
+            question="Test Question", difficulty_point=5, category=self.category
+        )
+        self.url = reverse("question_detail", kwargs={"pk": self.question.pk})
+
+    def test_retrieve_question(self):
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        serializer_data = QuestionSerializer(self.question).data
+        self.assertEqual(response.data, serializer_data)
+
+    def test_question_not_found(self):
+        response = self.client.get(reverse("question_detail", kwargs={"pk": 999}))
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+
+    def test_filter_by_category(self):
+        response = self.client.get(self.url, {"category": "Test Category"})
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data[0]["question"], "Test Question")
+
+    def test_filter_by_date(self):
+        today = timezone.now().date()
+        response = self.client.get(self.url, {"created_at": today})
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data[0]["question"], "Test Question")
+
+    def test_filter_by_category_and_date(self):
+        today = timezone.now().date()
+        response = self.client.get(
+            self.url, {"category": "Test Category", "created_at": today}
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data[0]["question"], "Test Question")
+
+    def test_filter_by_invalid_category(self):
+        response = self.client.get(self.url, {"category": "Non existent Category"})
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_filter_by_invalid_date(self):
+        response = self.client.get(self.url, {"created_at": "invalid-date"})
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_filter_by_nonexistent_date(self):
+        response = self.client.get(self.url, {"created_at": "2021-01-01"})
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(
+            response.data["detail"], "No records found for the provided date"
+        )
+
