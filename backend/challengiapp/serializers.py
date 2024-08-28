@@ -3,7 +3,6 @@ from .models import Question, Category, MultipleChoice, Answer
 from accounts.models import CustomUser
 
 
-
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
@@ -45,4 +44,10 @@ class AnswerSerializer(serializers.ModelSerializer):
         fields = ["id", "user", "question", "answer", "is_correct", "date"]
 
     def create(self, validated_data):
+        # Automatically set the user and is_correct fields
+        user = self.context["request"].user
+        answer = validated_data.get("answer")
+        is_correct = answer.is_correct if answer else False
+        validated_data["is_correct"] = is_correct
+        validated_data["user"] = user
         return Answer.objects.create(**validated_data)

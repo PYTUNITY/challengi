@@ -1,13 +1,10 @@
 
-
-# Create your views here.
 from django.shortcuts import render
-from rest_framework.generics import RetrieveAPIView
-from .models import Answer
-from .serializers import AnswerSerializer
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
 from .models import Answer
+from .serializers import AnswerSerializer
+from rest_framework.generics import RetrieveAPIView
 from .serializers import AnswerSerializer
 from django.utils.dateparse import parse_date
 from rest_framework.exceptions import NotFound
@@ -18,6 +15,13 @@ class AnswerDetailView(RetrieveAPIView):
     serializer_class = AnswerSerializer
 
 
+class AnswerCreateView(generics.CreateAPIView):
+    queryset = Answer.objects.all()
+    serializer_class = AnswerSerializer
+    permission_classes = [IsAuthenticated]
+
+    def perform_create(self, serializer):
+        serializer.save(user=self.request.user)
 
 class AnswerFilterView(generics.ListAPIView):
     serializer_class = AnswerSerializer
@@ -54,4 +58,5 @@ class AnswerFilterView(generics.ListAPIView):
                 raise NotFound(detail="Invalid question ID format")
 
         return queryset
+
 
