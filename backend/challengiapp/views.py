@@ -1,46 +1,44 @@
-from django.shortcuts import render
-from rest_framework.generics import RetrieveAPIView
-from .models import Question
-from .serializers import QuestionSerializer
-
-
 
 from rest_framework import generics
-from rest_framework.exceptions import NotFound
-from .models import Category, Question
-from .serializers import CategorySerializer, QuestionSerializer
+from rest_framework.permissions import IsAuthenticated
+from .models import Answer
+from .serializers import AnswerSerializer
 from django.utils.dateparse import parse_date
-
-class QuestionDetailView(RetrieveAPIView):
-    queryset = Question.objects.all()
-    serializer_class = QuestionSerializer
+from rest_framework.exceptions import NotFound
 
 
-class QuestionFilterView(generics.ListAPIView):
-    serializer_class = QuestionSerializer
+class AnswerFilterView(generics.ListAPIView):
+    serializer_class = AnswerSerializer
+    permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
-        queryset = Question.objects.all()
-        created_at_date = self.request.query_params.get("created_at", None)
-        category_name = self.request.query_params.get("category", None)
+        queryset = Answer.objects.all()
+        user = self.request.user
+        date_str = self.request.query_params.get("date", None)
+        question_id_str = self.request.query_params.get("question", None)
 
-        if category_name:
-            try:
-                category = Category.objects.get(name=category_name)
-                queryset = queryset.filter(category=category)
-            except Category.DoesNotExist:
-                raise NotFound(detail="Category not found")
+        queryset = queryset.filter(user=user)
 
-        if created_at_date:
+        if date_str:
             try:
-                created_at_date = parse_date(created_at_date)
-                if created_at_date:
-                    queryset = queryset.filter(created_at__date=created_at_date)
+                date = parse_date(date_str)
+                if date:
+                    queryset = queryset.filter(date__date=date)
                     if not queryset.exists():
                         raise NotFound(detail="No records found for the provided date")
                 else:
                     raise NotFound(detail="Invalid date format")
             except (ValueError, TypeError):
                 raise NotFound(detail="Invalid date format")
+        if question_id_str:
+            try:
+                question_id = int(question_id_str)
+                queryset = queryset.filter(question_id=question_id)
+                if not queryset.exists():
+                    raise NotFound(
+                        detail="No records found for the provided question ID"
+                    )
+            except ValueError:
+                raise NotFound(detail="Invalid question ID format")
 
         return queryset

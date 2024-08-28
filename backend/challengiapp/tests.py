@@ -1,11 +1,10 @@
 from django.test import TestCase
-from .models import Question, Category, MultipleChoice, Puzzle, Answer, HistoryPoints
-from accounts.models import CustomUser
 
 from django.test import TestCase
 from .models import Question, Category, MultipleChoice, Puzzle, Answer, HistoryPoints
 from accounts.models import CustomUser
 
+# Create your tests here.
 # Models
 class CategoryModelTestCase(TestCase):
     def setUp(self):
@@ -103,8 +102,14 @@ class HistoryPointsModelTestCase(TestCase):
         self.assertEqual(obj.three_weeks_ago_points, 1)
 
 
-# Serializers
-from .serializers import CategorySerializer, QuestionSerializer
+
+from .serializers import (
+    CategorySerializer,
+    QuestionSerializer,
+    MultipleChoiceSerializer,
+    AnswerSerializer,
+)
+
 
 
 class CategorySerializerTest(TestCase):
@@ -145,7 +150,139 @@ class QuestionSerializerTest(TestCase):
         self.assertEqual(data["question"], self.question_data["question"])
 
 
+class MultipleChoiceSerializerTest(TestCase):
+    def setUp(self):
+        self.category = Category.objects.create(name="Test Category")
+        self.question = Question.objects.create(
+            question="Test Question", difficulty_point=1, category=self.category
+        )
+        self.multiple_choice_data = {
+            "question": self.question,
+            "answer_option": "Test Answer",
+            "is_correct": True,
+        }
+        self.multiple_choice = MultipleChoice.objects.create(
+            **self.multiple_choice_data
+        )
+        self.serializer = MultipleChoiceSerializer(instance=self.multiple_choice)
+
+    def test_contains_expected_fields(self):
+        data = self.serializer.data
+        self.assertEqual(
+            set(data.keys()), set(["id", "question", "answer_option", "is_correct"])
+        )
+
+    def test_answer_option_field_content(self):
+        data = self.serializer.data
+        self.assertEqual(
+            data["answer_option"], self.multiple_choice_data["answer_option"]
+        )
+
+
+class AnswerSerializerTest(TestCase):
+    def setUp(self):
+        self.user = CustomUser.objects.create(username="Test User", password="password")
+        self.category = Category.objects.create(name="Test Category")
+        self.question = Question.objects.create(
+            question="Test Question", difficulty_point=3, category=self.category
+        )
+        self.multiple_choice = MultipleChoice.objects.create(
+            question=self.question, answer_option="Test Answer", is_correct=True
+        )
+        self.answer_data = {
+            "question": self.question,
+            "user": self.user,
+            "answer": self.multiple_choice,
+            "is_correct": True,
+        }
+        self.answer = Answer.objects.create(**self.answer_data)
+        self.serializer = AnswerSerializer(instance=self.answer)
+
+    def test_contains_expected_fields(self):
+        data = self.serializer.data
+        self.assertEqual(
+            set(data.keys()),
+            set(["id", "user", "question", "answer", "is_correct", "date"]),
+        )
+
+    def test_is_correct_field_content(self):
+        data = self.serializer.data
+        self.assertEqual(data["is_correct"], self.answer_data["is_correct"])
+
+
 # Views
+from rest_framework.test import APIClient
+from rest_framework import status
+from django.utils import timezone
+from django.urls import reverse
+
+
+class AnswerFilterViewTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.user = CustomUser.objects.create_user(
+            username="testuser", phone="1234567890", password="password"
+        )
+        self.client.force_authenticate(user=self.user)
+
+        # Create Category
+        self.category = Category.objects.create(name="Test Category")
+
+        # Create Question with Category
+        self.question = Question.objects.create(
+            question="Test Question", difficulty_point=1, category=self.category
+        )
+
+        # Create MultipleChoice option
+        self.choice = MultipleChoice.objects.create(
+            answer_option="Test Answer", is_correct=True, question=self.question
+        )
+
+        # Create Answer
+        self.answer_date = timezone.now()
+        self.answer = Answer.objects.create(
+            user=self.user,
+            question=self.question,
+            answer=self.choice,
+            is_correct=True,
+            date=self.answer_date,
+        )
+
+        self.url = reverse("filter-answer")
+
+    def test_filter_by_date(self):
+        response = self.client.get(
+            self.url, {"date": self.answer_date.date().isoformat()}
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data[0]["answer"], self.choice.id)
+
+    def test_filter_by_invalid_date(self):
+        response = self.client.get(self.url, {"date": "invalid-date"})
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_filter_by_question_id(self):
+        response = self.client.get(self.url, {"question": self.question.id})
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data[0]["answer"], self.choice.id)
+
+    def test_filter_by_non_existing_question_id(self):
+        response = self.client.get(self.url, {"question": 9999})  # Non-existing ID
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_filter_by_date_and_question_id(self):
+        response = self.client.get(
+            self.url,
+            {"date": self.answer_date.date().isoformat(), "question": self.question.id},
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data[0]["answer"], self.choice.id)
+
+    def test_no_authentication(self):
+        self.client.force_authenticate(user=None)
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
@@ -209,3 +346,4 @@ class QuestionFilterViewTest(TestCase):
         self.assertEqual(
             response.data["detail"], "No records found for the provided date"
         )
+
