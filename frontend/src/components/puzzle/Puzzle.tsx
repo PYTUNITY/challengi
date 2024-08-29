@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import './puzzle.scss'
-import { string } from 'yup'
+import { useTimer } from 'react-timer-hook';
+import { useNavigate  } from 'react-router-dom';
 interface Task{
     id:number,
     value:string,
@@ -10,7 +11,17 @@ interface Task{
 
 
 export const Puzzle = () => {
-    const [item,setItem]=useState("")
+    const navigate = useNavigate()
+    const expiryTimestamp = new Date();
+    expiryTimestamp.setSeconds(expiryTimestamp.getSeconds() + 20);
+  
+    const { seconds } = useTimer({
+      expiryTimestamp,
+      onExpire: () => {
+        console.log('Timer expired');
+        navigate('/'); 
+      },
+    });
     const [tasks,setTasks]=useState<Task[]>([
         {id:1,value:'./images/puzzle/1.jpg',position:[null,null],type:'task'},
         {id:2,value:'./images/puzzle/2.jpg',position:[null,null],type:'task'},
@@ -210,7 +221,8 @@ export const Puzzle = () => {
    },[tasks])
   return (
     <div className='mt-8'>
-        
+        <p className='mb-4 countdown_timer' style={{width:`${(seconds/20)*100}%`,height:'5px',backgroundColor:'rgba(33, 99, 200, 0.8509803922)',transition: 'all 0.5s'}}></p>
+
         <div  className="twoDarray board mb-4">
             {
                 twoDtasks.map((item,i)=>{
