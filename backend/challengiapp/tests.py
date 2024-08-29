@@ -100,7 +100,6 @@ class HistoryPointsModelTestCase(TestCase):
         self.assertEqual(obj.three_weeks_ago_points, 1)
 
 
-
 from .serializers import (
     CategorySerializer,
     QuestionSerializer,
@@ -214,7 +213,6 @@ from django.utils import timezone
 from django.urls import reverse
 
 
-
 class AnswerDetailViewTests(TestCase):
     def setUp(self):
         self.client = APIClient()
@@ -222,7 +220,6 @@ class AnswerDetailViewTests(TestCase):
             username="testuser", phone="1234567890", password="password"
         )
         self.client.force_authenticate(user=self.user)
-
 
         self.category = Category.objects.create(name="Test Category")
 
@@ -245,7 +242,6 @@ class AnswerDetailViewTests(TestCase):
             is_correct=True,
             date=self.answer_date,
         )
-
 
         self.url = reverse("answer-detail", kwargs={"pk": self.answer.pk})
 
@@ -293,16 +289,16 @@ class AnswerDetailViewTests(TestCase):
         response = self.client.get(self.url)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
+
 from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APIClient
 
 
-
 from django.utils import timezone
 from django.utils.dateparse import parse_date
 
-#class QuestionDetailViewTest(TestCase):
+# class QuestionDetailViewTest(TestCase):
 class QuestionFilterViewTest(TestCase):
     def setUp(self):
         self.client = APIClient()
@@ -321,7 +317,6 @@ class QuestionFilterViewTest(TestCase):
     def test_question_not_found(self):
         response = self.client.get(reverse("question_detail", kwargs={"pk": 999}))
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
-
 
     def test_filter_by_category(self):
         response = self.client.get(self.url, {"category": "Test Category"})
@@ -641,4 +636,3 @@ class AnswerCreateViewTest(TestCase):
             format="json",
         )
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
-

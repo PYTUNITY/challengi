@@ -1,4 +1,3 @@
-
 from django.shortcuts import render
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated
@@ -22,6 +21,7 @@ class AnswerCreateView(generics.CreateAPIView):
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
+
 
 class AnswerFilterView(generics.ListAPIView):
     serializer_class = AnswerSerializer
@@ -58,5 +58,3 @@ class AnswerFilterView(generics.ListAPIView):
                 raise NotFound(detail="Invalid question ID format")
 
         return queryset
-
-
