@@ -236,7 +236,7 @@ export const Puzzle = () => {
                                 onDragStart={(e)=>handleTwoDDragStart(e,i,j)}
                                 onDragEnd={(e)=>handleTwoDDragEnd(e)}
                             >
-                                {typeof(item)=="string"?<img src={item} style={{width:'70px',height:'70px'}} />:<img src={item.value} style={{width:'70px',height:'70px'}} />}
+                                {typeof(item)=="string"?<img src={item} style={{width:'px',height:'px'}} />:<img src={item.value} style={{width:'70px',height:'70px'}} />}
                                 
                             </div>
                         )
