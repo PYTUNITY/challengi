@@ -12,17 +12,6 @@ class CategorySerializer(serializers.ModelSerializer):
         return Category.objects.create(**validated_data)
 
 
-class QuestionSerializer(serializers.ModelSerializer):
-    category = serializers.PrimaryKeyRelatedField(queryset=Category.objects.all())
-
-    class Meta:
-        model = Question
-        fields = ["id", "question", "difficulty_point", "category", "created_at"]
-
-    def create(self, validated_data):
-        return Question.objects.create(**validated_data)
-
-
 class MultipleChoiceSerializer(serializers.ModelSerializer):
     question = serializers.PrimaryKeyRelatedField(queryset=Question.objects.all())
 
@@ -34,10 +23,26 @@ class MultipleChoiceSerializer(serializers.ModelSerializer):
         return MultipleChoice.objects.create(**validated_data)
 
 
+class QuestionSerializer(serializers.ModelSerializer):
+    category = CategorySerializer().fields["name"]
+    choices = MultipleChoiceSerializer(many=True, source="multiple_choices")
+
+    class Meta:
+        model = Question
+        fields = [
+            "id",
+            "question",
+            "difficulty_point",
+            "category",
+            "choices",
+            "created_at",
+        ]
+
+
 class AnswerSerializer(serializers.ModelSerializer):
     question = serializers.PrimaryKeyRelatedField(queryset=Question.objects.all())
     answer = serializers.PrimaryKeyRelatedField(queryset=MultipleChoice.objects.all())
-    user = serializers.PrimaryKeyRelatedField(queryset=CustomUser.objects.all())
+    user = serializers.PrimaryKeyRelatedField(read_only=True)
 
     class Meta:
         model = Answer
