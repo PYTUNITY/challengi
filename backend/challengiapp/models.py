@@ -18,7 +18,7 @@ class Question(models.Model):
     created_at = models.DateTimeField(default=timezone.now, editable=False)
 
     def __str__(self):
-        return f"{self.question} (Difficulty: {self.difficulty_point})"
+        return self.question
 
     def get_answers(self):
         return self.multiplechoice_set.all()
@@ -26,12 +26,14 @@ class Question(models.Model):
 
 # Define the MultipleChoice model
 class MultipleChoice(models.Model):
-    question = models.ForeignKey(Question, on_delete=models.CASCADE)
+    question = models.ForeignKey(
+        Question, related_name="multiple_choices", on_delete=models.CASCADE
+    )
     answer_option = models.CharField(max_length=120, default="Unknown")
     is_correct = models.BooleanField(default=False)
 
     def __str__(self):
-        return f"MultipleChoice Answer: {self.answer_option} for Question ID: {self.question.id}"
+        return self.answer_option
 
 
 # Define the Puzzle model
