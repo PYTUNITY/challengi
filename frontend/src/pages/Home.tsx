@@ -1,9 +1,10 @@
 import Categories from '@/components/home/categories/Categories'
-
+import GameCataloge from '@/components/gameCataloge/GameCataloge'
 function Home() {
   return (
     <div>
-      <Categories />
+      <GameCataloge />
+      {/* <Categories /> */}
     </div>
   )
 }

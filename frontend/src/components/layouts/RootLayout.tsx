@@ -6,11 +6,13 @@ import './root-layout.scss'
 function RootLayout() {
   return (
     <div className="layout">
-      <Header />
-      <main>
-        <Outlet />
-      </main>
-      <Footer />
+      <div className="container">
+        <Header />
+        <main>
+          <Outlet />
+        </main>
+      </div>
+      {/* <Footer /> */}
     </div>
   )
 }

@@ -1,0 +1,43 @@
+.menu
+{
+    position: absolute;
+    width: 350px;
+    height: 100vh;
+    display: block;
+    top: 0;
+    right: -400px;
+    background-color: #032363;
+    transition: all 0.5s;
+    
+   
+    .menuTop{
+        padding:10px;
+        background-color:white;
+    }
+    .userList{
+        li{
+          a{
+            width:100%;
+            padding:20px 15px;
+            transition:all 0.5s;
+            font-size:16px;
+            font-weight:600;
+            color:white;
+          } 
+          
+        }
+        li:nth-child(even){
+          a{
+            background:#2c63b3;
+          }
+        }
+       
+        
+      }
+}
+.menu.open{
+    right: 0px;
+}
+.menu.close{
+    right: -400px;
+}
