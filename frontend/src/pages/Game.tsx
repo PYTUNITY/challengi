@@ -3,9 +3,9 @@ import QuestionCard from '@/components/game/question-card/QuestionCard'
 
 function Game() {
   return (
-    <div>
-      <Progressbar />
-      <QuestionCard />
+    <div className='mt-8'>
+      {/* <Progressbar /> */}
+      <QuestionCard /> 
     </div>
   )
 }
