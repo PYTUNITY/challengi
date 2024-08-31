@@ -7,6 +7,10 @@ import { Information } from '@/components/profile/Information'
 import { Security } from '@/components/profile/Security'
 import { Verification } from '@/components/profile/Verification'
 import { Profile } from '@/components/profile/Profile'
+
+import { Categories } from '@/pages/Categories'
+import {Category} from '@/pages/Category'
+
 // import {Register} from '../components/authUser/Register'
 const router = createBrowserRouter(
   [
@@ -23,9 +27,13 @@ const router = createBrowserRouter(
         
         
         // { path: 'register', element: <Register /> },
+        { path: 'game', element: <Game /> },
+        { path: 'categories', element: <Categories /> },
+        { path: 'category', element: <Category /> },
+
         {  element: <ProtectedRoute role="user" />,
           children:[
-            { path: 'game', element: <Game /> },
+            // { path: 'game', element: <Game /> },
           ]
          }
       ]

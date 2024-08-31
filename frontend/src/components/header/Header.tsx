@@ -37,7 +37,8 @@ function Header() {
     name: 'John Doe',
     age: 30,
     email: 'john.doe@example.com',
-    role:'user'
+    role:'user',
+    points:10
   }))
   const logoutUser = ()=>dispatch(logout())
 const changePopup = (key:string,value:boolean)=>{
@@ -172,6 +173,7 @@ const changePopup = (key:string,value:boolean)=>{
             </Button>
           </div>
         </div>
+
       {isMenuActive && <div className='overlay'>
         <Menu setIsMenuActive={setIsMenuActive} isMenuActive={isMenuActive} setIsRegisterActive={setIsRegisterActive} />
       </div>}

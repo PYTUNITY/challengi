@@ -23,7 +23,7 @@ const INITIAL_STATE = {
   index: 0
 }
 
-const useQuestionsStore = create<Store>()(
+const useQuestionsStore = create<Store>()( 
   immer(
     // persist(
     devtools(
@@ -36,7 +36,7 @@ const useQuestionsStore = create<Store>()(
 
         setQuestions: async (query) => {
           const questions = await fetchQuestions(query)
-
+          
           set((state) => {
             state.questions = questions
             state.position = 0
@@ -46,12 +46,13 @@ const useQuestionsStore = create<Store>()(
 
         setOption: (option, status) => {
           set((state) => {
+            console.log('from useQuestionsStore file ',state.questions)
             state.questions[state.index].player.option = option
             state.questions[state.index].player.status = status
             state.position += 1
           })
         },
-
+        
         quizResult: () => {
           const questions = get().questions
           const count = {
@@ -72,7 +73,8 @@ const useQuestionsStore = create<Store>()(
           set((state) => {
             state.index += 1
           })
-        }
+        },
+        
       }),
       {
         name: `${import.meta.env.VITE_APP_NAME} Zustand Store`,
