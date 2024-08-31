@@ -8,6 +8,8 @@ import { Security } from '@/components/profile/Security'
 import { Verification } from '@/components/profile/Verification'
 import { Profile } from '@/components/profile/Profile'
 
+import {Puzzle} from '@/components/puzzle/Puzzle'
+
 import { Categories } from '@/pages/Categories'
 import {Category} from '@/pages/Category'
 
@@ -24,6 +26,7 @@ const router = createBrowserRouter(
         { path: 'result', element: <Result /> },
         { path: 'terms', element: <Terms /> },
         { path: 'privacy', element: <Privacy /> },
+        { path: 'puzzle', element: <Puzzle /> },
         
         
         // { path: 'register', element: <Register /> },
