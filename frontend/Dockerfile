@@ -1,14 +1,29 @@
-FROM node:16.15.0
+# Use Node.js 18.x
+FROM node:18
 
 WORKDIR /app/frontend
 
+# Update PATH and environment variables
 ENV PATH /app/frontend/node_modules/.bin:$PATH
 ENV ELSINT_NO_DEV_ERRORS true
+
+# Copy package.json and package-lock.json for dependency installation
 COPY package*.json ./
+
+# Install dependencies with root privileges
+RUN npm install --unsafe-perm=true
+
+# Copy the rest of the application code
 COPY . .
-RUN npm install
-# RUN npm run build
+
+# Ensure the node_modules directory has the correct permissions
+RUN chown -R node:node /app/frontend/node_modules
+
+# Expose the application port
 EXPOSE 3000
-RUN chown node:node /app/frontend/node_modules
-USER 1000:1000
+
+# Switch to a non-root user
+USER node
+
+# Start the application in development mode
 CMD ["npm", "run", "dev"]
