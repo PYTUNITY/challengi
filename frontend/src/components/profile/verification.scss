@@ -1,0 +1,41 @@
+
+
+.verification{
+    ::-webkit-scrollbar {
+        display:block;
+    }
+    overflow: auto;
+    .verification_item{
+        
+        .verification_item_content{
+            height:0;
+            overflow: hidden;
+            transition: all 0.5s ease-in-out;
+        }
+        .verification_item_header{
+            border-bottom: 1px solid #eeeeee;
+
+        }
+    }
+    .active{
+        .verification_item_header{
+            border-bottom: 2px solid #eeeeee;
+        }
+    }
+    .active.item1{
+        .verification_item_content{
+            height:100vh;
+        }
+    }
+    .active.item2{
+        .verification_item_content{
+            height:200px;
+        }
+    }
+    .active.item3{
+        .verification_item_content{
+            height:200px;
+        }
+    }
+    
+}
