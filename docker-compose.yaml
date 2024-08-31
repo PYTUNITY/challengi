@@ -12,6 +12,7 @@ services:
       - POSTGRES_DB=postgres
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres
+
   redis:
     image: redis:6.2
     ports:
@@ -22,7 +23,6 @@ services:
     command: python manage.py runserver 0.0.0.0:8000
     stdin_open: true
     tty: true
-    user: 1000:1000
     volumes:
       - ./backend:/app/backend
     ports:
@@ -32,12 +32,11 @@ services:
     depends_on:
       - db
       - redis
-    links:
-      - redis
+
   challengi-frontend:
-    stdin_open: true
     build: ./frontend
-    user: 1000:1000
+    stdin_open: true
+    tty: true
     volumes:
       - ./frontend:/app/frontend
       - frontend_modules:/app/frontend/node_modules
@@ -47,7 +46,8 @@ services:
       - NODE_ENV=development
     depends_on:
       - challengi-backend
-    command: npm run dev
+    command: >
+      sh -c "npm install && npm run dev"
 
 volumes:
   dbdata:

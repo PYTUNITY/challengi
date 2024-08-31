@@ -1,0 +1,21 @@
+.game-cataloge{
+    
+    img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+    }
+    .game-card, .game-card:hover {
+        transition: .2s;
+        transition-timing-function: linear;
+    }
+    
+    .game-card {
+        transform: scale(1);
+        overflow:hidden;
+        box-shadow: 0 4px 6px #14122b99;
+    }
+    .game-card:hover {
+        transform: scale(1.03);
+    }
+}

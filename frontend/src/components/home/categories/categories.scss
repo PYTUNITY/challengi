@@ -1,10 +1,108 @@
-.categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(224px, 1fr));
-  grid-gap: 1rem;
+.category{
+::-webkit-scrollbar {
+  width: 5px;
+  height:5px;
+}
 
-  &-card {
-    padding-top: 1rem;
-    cursor: pointer;
+::-webkit-scrollbar-track {
+  background-color:   rgb(255, 255, 255);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(202, 80, 243);
+  border-radius: 10px;
+}
+  .categories {
+    
+    .category_name{
+      
+
+      .category_title{
+        background: #032363;
+        color: white;
+        cursor:pointer;
+        
+      }
+      
+     
+    }
+    .category_question{
+      width: 100%;
+      .questions {
+        
+      }
+    }
+  
+    &-card {
+      padding-top: 1rem;
+      cursor: pointer;
+    }
+   
+  }
+  
+  /****************** Small ******************/
+  @media(min-width:768px)
+  {
+    
+  }
+  /****************** Medium ******************/
+  @media(min-width:992px)
+  {
+    
+          
+  }
+  /****************** Large ******************/
+  @media(min-width:1200px)
+  {
+   
   }
 }
+@media(min-width:768px) {
+  .category{
+    background: rgb(144 106 254);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 5px 4px 10px #0000004d;
+    .category_quiz{
+      height: 400px;
+      .category_item{
+        .category_title{
+          cursor:pointer;
+        }
+        .category_title.active{
+          color:#e083ff
+        }
+      }
+
+    }
+    // .category_name{
+    //  width: 100%;
+    //  .category_question{
+    //   position:relative;
+    //   .questions {
+    //       position:absolute
+    //   }
+    //  }
+    // }
+  }
+   
+ }
+ @media(min-width:992px)
+ {
+  .category{
+   
+    .category_quiz{
+      height: 400px;
+      .category_item{
+        
+      }
+      .questions_quiz{
+        width:60%;
+      }
+    }
+    
+  }
+         
+ }
