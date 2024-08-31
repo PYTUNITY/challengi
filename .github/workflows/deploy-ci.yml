@@ -16,5 +16,6 @@ jobs:
     - name: Deploy on DigitalOcean
       run: |
          docker-compose down
+         docker volume rm frontend_modules || true
          docker-compose up -d --build
 
