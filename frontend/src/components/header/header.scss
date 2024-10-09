@@ -1,4 +1,7 @@
 .header{
+  background: #072461;
+  box-shadow: 0px 4px 5.7px var(--sds-size-blur-100) #00000045;
+
   .overlay{
     position:fixed;
     width:100%;
@@ -27,8 +30,7 @@
   position: relative;
   padding: 0.5rem;
   border-radius: 1rem;
-  background: #2163c8d9;
-  height: 79px;
+  height: 78px;
   &-dropdown {
     display: flex;
     justify-content: center;
@@ -38,59 +40,91 @@
     display: none;
     cursor:pointer;
   }
-  .logo{
-    height: 90px;
-    width: 100px;
+  .list{
+    li{
+      a{
+        font-family: Kanit;
+        font-weight: 500;
+        line-height: 23.92px;
 
-    img{
-      height:100% ;
-      width:100%;
-      object-fit: contain;
+      }
+    }
+  }
+  .logo{
+    a{
+      display: inline-block;
+      font-family: "Kanit", sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      text-transform: uppercase;
+      color:white;
+      line-height: 47.84px;
+      font-style: italic;
+
+      span{
+        color:#fd7c1e;
+      }
     }
   }
   .point{
     display:block;
     span{
-      background-color: rgb(0, 0, 51);
-      color: white;
-      padding: 10px 36px 10px 20px;
-      border-radius: 9999px;
+      font-family: Kanit;
+      padding: 7px 29px 7px 29px;
+      font-weight: 500;
+      line-height: 23.92px;
+      background: #D9D9D9;
+      color: #062A77;
+      border-radius: 25px;
+      width:128px;
+      height: 38px;
+      display: inline-block;
     }
     .buyPoint{
-      padding: 10px 24px;
-      background: linear-gradient(to right, rgb(82, 71, 255), rgb(28, 0, 112));
+      display: inline-block;
+      padding: 7px 29px 7px 29px;
+      background: linear-gradient(268.52deg, #FF5C00 1.26%, #FB9E3C 98.74%);
+      color:white;
       border: 0px;
       transition: all 0.3s ease 0s;
       font-weight:600;
       font-size: 16px;
-      margin-left:-25px
+      margin-left:-25px;
+     width:125px;
+     height:38px;
+     border-radius: 40px;
     }
-    .buyPoint:hover{
-      background: linear-gradient(to right, rgb(51, 51, 153), rgb(30, 30, 144));
-      // border-bottom-width: 1px;
-    }
+   
   }
   .user{
     position:relative;
     display:block;
-    span{
-      background-color: rgb(0, 0, 51);
-      color: white;
-      padding: 10px 20px;
-      border-radius: 9999px;
-      font-weight:600;
+    .user_img{
+
+      display: inline-block;
       cursor: pointer;  
+      width: 48px;
+      height:48px;
+      border-radius: 50%;
+      overflow: hidden;
+      img{
+        width:100%;
+        height: 100%;
+        object-fit: cover;
+      }
        
     }
     .userItem,.active{
       position: absolute;
-      width: 250px;
-      background-color: #043a78;
-      top: 55px;
-      right: 0;
-      border-radius: 8px;
+      top: 63px;
+      left: 0;
+      border-radius: 0 0 25px 25px;
       color: white;
       transition: all 0.5s;
+      width: 231px;
+      background: linear-gradient(180deg, #062A77 0%, #28478A 100%);
+      height: 420px;
+      padding: 15px 20px 25px 20px;
     } 
     .userItem{
       opacity:0;
@@ -102,26 +136,48 @@
     }
    
     .userList{
-      z-index:9999;
-      li{
-        a,button{
-          
-          padding:20px 15px;
-          transition:all 0.5s;
-          font-size:16px;
-          font-weight:600;
-        } 
-       
-        a:hover{
-          padding-left:25px;
-        } 
-      }
-      li:nth-child(even){
-        a{
-          background:#2c63b3;
+      .user_info{
+        border-bottom:1.5px solid #FD7C1E;
+        padding-bottom:14px;
+        .user_info_img{
+        display: inline-block;
+        width: 48px;
+        height:48px;
+        border-radius: 50%;
+        overflow: hidden;
+          img{
+            width:100%;
+            height: 100%;
+            object-fit: cover;
+          }
         }
+
       }
-     
+      .user_name{
+        font-family: Kanit;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 23.92px;
+      }
+      .user_email{
+        font-family: Kanit;
+        font-size: 12px;
+        font-weight: 300;
+        line-height: 17.94px;
+
+      }
+      li{
+        width: 191px;
+        height: 40px;
+        gap: 4px;
+
+        a{
+          font-family: Kanit;
+          font-size: 16px;
+          font-weight: 500;
+          line-height: 23.92px;
+        } 
+      }     
       
     }
   }

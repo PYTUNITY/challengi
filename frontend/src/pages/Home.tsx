@@ -7,9 +7,9 @@ function Home() {
   
   return (
     <div>
-      <Carousel />
+      {/* <Carousel />
       <GameCataloge />
-      <Categories />
+      <Categories /> */}
     </div>
   )
 }
