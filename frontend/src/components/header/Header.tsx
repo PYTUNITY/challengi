@@ -228,12 +228,12 @@ const changePopup = (key:string,value:boolean)=>{
       {isLoginActive && 
           <Login isLoginActive={isLoginActive} setIsLoginActive={setIsLoginActive} />
       }
-      {
+      {/* {
         popup.popupProfile&&<Profile />
       }
        {
         popup.popupBuyPoints&&<BuyPoints />
-      }
+      } */}
       </div>
     </div>
   )
