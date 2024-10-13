@@ -26,7 +26,7 @@
   padding-top: 30px;
   box-shadow: 0px -4px 4px 0px #00000040; 
   background: #072461; 
-  height: 377px;
+  min-height: 377px;
   color:#DADADA;
   
   .footer_content{
@@ -97,6 +97,28 @@
         font-weight: 500;
         line-height: 63px;
         color:#FD7C1E;
+      }
+    }
+  }
+}
+@media(max-width:640px)
+{
+  .footer{
+    .footer_content{
+      .description{
+        width:100%;
+      }
+      .footer_links{
+        width:100%;
+      }
+      .contact_us{
+        width:100%;
+        .email{
+          width:70%;
+        }
+       .btn{
+        right: 30%;
+       }
       }
     }
   }

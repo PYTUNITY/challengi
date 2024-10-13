@@ -5,8 +5,8 @@ function Footer() {
   return (
     <footer className="footer flex flex-col justify-between">
       <div className="container">
-        <div className="footer_content flex justify-between aligns-center">
-          <div className="description">
+        <div className="footer_content flex justify-between aligns-center flex-wrap">
+          <div className="description pb-5 lg:pb-0">
             <div className='logo'>
               <Link to="/">
                 chall<span>engi</span>
@@ -65,7 +65,7 @@ function Footer() {
               </svg>
             </div>
           </div>
-          <div className="footer_links">
+          <div className="footer_links pb-5 lg:pb-0">
             <h3 className='footer_title relative'>useful links</h3>
             <div className="links py-7 flex justify-between aligns-center">
               <div className="right_links">
@@ -84,7 +84,7 @@ function Footer() {
               </div>
             </div>
           </div>
-          <div className="contact_us">
+          <div className="contact_us pb-5 lg:pb-0">
             <h3 className='footer_title relative'>contact</h3>
             <p className='footer_text py-7'>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. </p>
             <form className='relative'>
