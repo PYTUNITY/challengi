@@ -122,6 +122,7 @@ function Home() {
       {/* <Carousel />
       <GameCataloge />
        */}
+       <Footer />
     </div>
   )
 }
