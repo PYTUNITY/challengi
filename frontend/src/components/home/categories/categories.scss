@@ -5,41 +5,66 @@
 }
 
 ::-webkit-scrollbar-track {
-  background-color:   rgb(255, 255, 255);
+  background-color:   white;
   border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgb(202, 80, 243);
+  background: #FD7C1E;
   border-radius: 10px;
 }
-  .categories {
+.title{
+  font-family: Kanit;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 35.88px;
+  color:white;
+}
+.categories {
+  .category_quiz{
     
-    .category_name{
+    .category_item {
       
-
       .category_title{
-        background: #032363;
-        color: white;
         cursor:pointer;
+        font-family: Kanit;
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 35.88px;
+        color:white;
+
+      }
+      .category_title.active{
         
       }
-      
-     
     }
-    .category_question{
-      width: 100%;
-      .questions {
-        
-      }
-    }
-  
-    &-card {
-      padding-top: 1rem;
-      cursor: pointer;
-    }
-   
+
   }
+  .category_name{
+    
+
+    .category_title{
+      background: #032363;
+      color: white;
+      cursor:pointer;
+      
+    }
+    
+    
+  }
+  .category_question{
+    width: 100%;
+    .questions {
+      
+    }
+  }
+  
+  &-card {
+    padding-top: 1rem;
+    cursor: pointer;
+  }
+   
+}
   
   /****************** Small ******************/
   @media(min-width:768px)
@@ -60,19 +85,37 @@
 }
 @media(min-width:768px) {
   .category{
-    background: rgb(144 106 254);
-    color: white;
-    padding: 15px 20px;
-    border-radius: 10px;
-    box-shadow: 5px 4px 10px #0000004d;
+    // background: rgb(144 106 254);
+    // color: white;
+    // padding: 15px 20px;
+    // border-radius: 10px;
+    // box-shadow: 5px 4px 10px #0000004d;
+    .category_question{
+      width: 100%;
+      border-bottom:1px solid #FD7C1E;
+      .questions {
+        
+      }
+    }
     .category_quiz{
-      height: 400px;
-      .category_item{
+      height: 453px;
+      
+      .category_item {
+        background: linear-gradient(180deg, #062A77 0%, #28478A 100%);
+        width: 368px;
+        border-radius: 25px 0px 0px 25px;
+        padding: 15px 25px 28px 25px;
         .category_title{
           cursor:pointer;
+          font-family: Kanit;
+          font-size: 24px;
+          font-weight: 500;
+          line-height: 35.88px;
+          color:white;
+
         }
         .category_title.active{
-          color:#e083ff
+          
         }
       }
 
@@ -89,7 +132,7 @@
   }
    
  }
- @media(min-width:992px)
+ @media(min-width:768px)
  {
   .category{
    
@@ -99,7 +142,9 @@
         
       }
       .questions_quiz{
-        width:60%;
+        width:613px;
+        background-color: #F0F0F0;
+        border-radius: 0px 25px 25px 0px;
       }
     }
     

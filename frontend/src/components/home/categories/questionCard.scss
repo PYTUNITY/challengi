@@ -1,9 +1,10 @@
 .question_card{
-    width: 100px;
-    height: 100px;
-    background: white;
-    border-radius: 20px;
+    width: 73px;
+    height: 73px;
+    background: linear-gradient(180deg, #062A77 0%, #28478A 100%);
+
+    border-radius:50%;
+    border:3px solid linear-gradient(180deg, #062A77 0%, #28478A 100%);
     cursor: pointer;
-    
     margin: 10px;
 }

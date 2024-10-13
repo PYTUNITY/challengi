@@ -1,0 +1,159 @@
+/* Global Design */
+.title_color{
+    background:linear-gradient(270deg, #FF5C00 0%, #FB9E3C 100%);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+.bg_img{
+    filter: blur(2px);
+}
+.section_title{
+    font-family: Kanit;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 63px; 
+    text-transform: uppercase;  
+    background: linear-gradient(90deg, #062A77 0%, #28478A 100%);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+.btn
+{
+    background: linear-gradient(268.52deg, #FF5C00 1.26%, #FB9E3C 98.74%);
+    width: 140px;
+    height: 38px;
+    padding: 7px 29px 7px 29px;
+    border-radius: 40px;
+    font-family: Kanit;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 23.92px;
+    color:white;
+    text-transform: capitalize;
+}
+
+.homePage_text{
+    font-family: Kanit;
+    font-weight: 300;
+    line-height: 23.92px;
+    text-align: justified;
+    color: #062A77;
+    
+}
+.show_btn_orange{
+    background: linear-gradient(268.52deg, #FF5C00 1.26%, #FB9E3C 98.74%);
+}
+.show_btn_blue{
+    background: linear-gradient(89.27deg, #062A77 0.63%, #28478A 129.37%);
+
+}
+.show_btn{
+    width: 133px;
+    height: 38px;
+    gap: 12px;
+    border-radius: 40px ;
+    color:white;
+    font-family: Kanit;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 23.92px;
+    text-transform: capitalize;
+}
+/* Start Home Page Style */
+
+//Top Home Page Section
+.topHomePage{
+   
+    .left_content{
+        max-width: 488px;
+        
+        .topPage_btn{
+            
+        }
+    }
+    .right_content{
+        width: 394px;
+        height: 336px;
+       img{
+        width:100%;
+        height: 100%;
+       }
+
+    }
+}
+
+// Premium Section
+
+.premium{
+    padding:60px 0;
+    background-color: #f0f0f0;
+    .premium_content{
+        .premium_top{
+            
+        }
+        .premium_text{
+            max-width:479px;
+        }
+        .premium_game_card{
+            width: 280px;
+            height: 193px;
+            padding: 52px 18px 20px 18px;
+            border-radius: 25px ;
+            border: 3px solid #062A77;
+            box-shadow: 0px 4px 4px 0px #00000040;
+            .icon_card{
+                width: 73px;
+                height: 73px;
+                top: -37px;
+                left: 50%;
+                transform: translatex(-50%);
+                border: 3px solid #062A77;
+                border-radius: 50%;
+                background-color:white;
+            }
+            .game_price{
+                top: -2px;
+                right: -3px;
+                width: 57px;
+                height: 47px;
+                text-align: center;
+                border: 3px solid #062A77;
+                border-radius: 0px 24px;
+                line-height: 47px;
+                background: linear-gradient(180deg, #062A77 0%, #28478A 100%);
+                color:white;
+                font-family: Kanit;
+                font-size: 20px;
+                font-weight: 500;
+                line-height: 29.9px;
+
+            }
+            .game_text{
+                color: #062A77;
+                font-family: Kanit;
+                font-size: 16px;
+                font-weight: 300;
+                line-height: 23.92px;
+                text-align: center;                
+            }
+            .game_title{
+                text-align: center;
+                font-family: Kanit;
+                font-size: 32px;
+                font-weight: 300;
+                line-height: 47.84px;
+                color: #062A77;
+
+            }
+            
+        }
+    }
+}
+
+
+//start section category
+.category{
+    padding:60px 0;
+}
+
+/* End Home Page Style */
