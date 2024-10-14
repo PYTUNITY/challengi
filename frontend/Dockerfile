@@ -13,7 +13,7 @@ COPY package*.json ./
 RUN rm -f package-lock.json
 
 # Install dependencies with root privileges
-RUN npm ci
+RUN npm install
 
 # Copy the rest of the application code
 COPY . .
