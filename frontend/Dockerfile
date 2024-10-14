@@ -1,6 +1,7 @@
 # Use Node.js 18.x
 FROM node:18
 
+# Set the working directory
 WORKDIR /app/frontend
 
 # Update PATH and environment variables
@@ -16,8 +17,8 @@ RUN npm install --unsafe-perm=true
 # Copy the rest of the application code
 COPY . .
 
-# Ensure the node_modules directory has the correct permissions
-RUN chown -R node:node /app/frontend/node_modules
+# Ensure the node_modules directory and application directory have the correct permissions
+RUN chown -R node:node /app/frontend /app/frontend/node_modules
 
 # Expose the application port
 EXPOSE 3000
