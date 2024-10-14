@@ -10,6 +10,7 @@ ENV ELSINT_NO_DEV_ERRORS true
 
 # Copy package.json and package-lock.json for dependency installation
 COPY package*.json ./
+RUN rm -f package-lock.json
 
 # Set permissions for the package-lock.json file
 RUN chown -R node:node /app/frontend/package-lock.json
