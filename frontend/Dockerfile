@@ -11,14 +11,17 @@ ENV ELSINT_NO_DEV_ERRORS true
 # Copy package.json and package-lock.json for dependency installation
 COPY package*.json ./
 
+# Set permissions for the package-lock.json file
+RUN chown -R node:node /app/frontend/package-lock.json
+
 # Install dependencies with root privileges
 RUN npm install --unsafe-perm=true
 
 # Copy the rest of the application code
 COPY . .
 
-# Ensure the node_modules directory and application directory have the correct permissions
-RUN chown -R node:node /app/frontend /app/frontend/node_modules
+# Ensure the entire frontend directory has the correct permissions
+RUN chown -R node:node /app/frontend
 
 # Expose the application port
 EXPOSE 3000
