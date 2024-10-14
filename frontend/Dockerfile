@@ -13,13 +13,10 @@ COPY package*.json ./
 RUN rm -f package-lock.json
 
 # Install dependencies with root privileges
-RUN npm install --unsafe-perm=true
+RUN npm ci
 
 # Copy the rest of the application code
 COPY . .
-
-# Ensure the entire frontend directory has the correct permissions
-RUN chown -R node:node /app/frontend
 
 # Expose the application port
 EXPOSE 3000
