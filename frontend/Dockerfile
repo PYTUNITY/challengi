@@ -12,9 +12,6 @@ ENV ELSINT_NO_DEV_ERRORS true
 COPY package*.json ./
 RUN rm -f package-lock.json
 
-# Set permissions for the package-lock.json file
-RUN chown -R node:node /app/frontend/package-lock.json
-
 # Install dependencies with root privileges
 RUN npm install --unsafe-perm=true
 
