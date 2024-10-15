@@ -10,7 +10,7 @@ ENV ELSINT_NO_DEV_ERRORS true
 
 # Copy package.json and package-lock.json for dependency installation
 COPY package*.json ./
-RUN rm -f package-lock.json
+
 
 # Install dependencies with root privileges
 RUN npm install
