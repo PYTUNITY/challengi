@@ -21,11 +21,8 @@ COPY . .
 # Expose the application port
 EXPOSE 3000
 
-# Set correct permissions for the app folder
-RUN chown -R node:node /app/frontend
-
 # Switch to non-root user to run the application
-USER node
+USER root
 
 # Start the application in development mode
 CMD ["npm", "run", "dev"]
