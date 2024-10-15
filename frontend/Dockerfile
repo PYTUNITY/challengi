@@ -11,8 +11,8 @@ ENV ELSINT_NO_DEV_ERRORS true
 # Copy package.json and package-lock.json for dependency installation
 COPY package*.json ./
 
-
 # Install dependencies with root privileges
+USER root
 RUN npm install
 
 # Copy the rest of the application code
@@ -21,7 +21,7 @@ COPY . .
 # Expose the application port
 EXPOSE 3000
 
-# Switch to a non-root user
+# Switch back to a non-root user
 USER node
 
 # Start the application in development mode
